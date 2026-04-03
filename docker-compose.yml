@@ -1,0 +1,26 @@
+services:
+  monday-factory:
+    build: .
+    container_name: monday-factory
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Paris
+      - PYTHONUNBUFFERED=1
+    volumes:
+      # Donnees persistantes (logs, state, CSV history, modeles locaux)
+      - ./data:/app/data
+    ports:
+      # Dashboard web (optionnel)
+      - "5555:5555"
+    healthcheck:
+      test: ["CMD", "python", "-m", "src.main", "--status"]
+      interval: 5m
+      timeout: 10s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

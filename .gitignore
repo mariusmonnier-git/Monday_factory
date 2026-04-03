@@ -1,0 +1,34 @@
+# Environnement
+.env
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Donnees runtime
+data/
+*.log
+
+# Modeles IA locaux (trop lourds pour git)
+*.gguf
+*.bin
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
