@@ -168,7 +168,10 @@ class SentimentAnalyzerV2:
         reliability = self.cfg.get("source_reliability", {})
 
         for n in news:
-            source_lower = (n.get("source", "") + " " + n.get("url", "")).lower()
+            raw_source = n.get("source", "")
+            if isinstance(raw_source, dict):
+                raw_source = raw_source.get("name", "")
+            source_lower = (str(raw_source) + " " + n.get("url", "")).lower()
             n["reliability"] = 0.25  # Tier 4 par défaut
 
             for tier_name in ["tier1", "tier2", "tier3"]:
